@@ -257,12 +257,15 @@
   #reading-countdown {
     font-size: 32px;
     font-weight: bold;
+    line-height: 1.2;
+    color: #704600;
     text-align: center;
     margin: 20px 0;
     padding: 16px;
-    background: #fff8e6;
-    border: 2px solid #d69e2e;
+    background: #fff1bd;
+    border: 3px solid #c58a16;
     border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
     min-height: 48px;
   }
 
@@ -307,12 +310,20 @@
   }
 
   body.part-two-reading #reading-countdown {
+    display: flex;
     flex: 0 0 auto;
-    font-size: 16px;
-    min-height: 0;
-    margin: 0 0 5px;
-    padding: 4px;
-    border-width: 1px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 58px;
+    margin: 0 0 7px;
+    padding: 8px;
+    font-size: 20px;
+    line-height: 1.25;
+    border-width: 3px;
+    color: #704600;
+    background: #fff1bd;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
   }
 
   body.part-two-reading #reading-section-label {
@@ -1007,8 +1018,8 @@
     <h2>Partea a II-a – Citirea textului</h2>
 
     <p>
-      Vei citi cu voce tare un text scurt. Textul este împărțit în
-      <strong>două secțiuni</strong>, iar fiecare secțiune va fi înregistrată separat.
+      Vei citi cu voce tare un text scurt. Textul este împărțit în două,
+      iar fiecare parte va fi înregistrată separat.
     </p>
 
     <ul>
@@ -1024,9 +1035,9 @@
     </p>
 
     <p>
-      Când termini de citit secțiunea, apasă <strong>Finalizează înregistrarea</strong>.
-      Înregistrarea se va opri și va fi încărcată înainte să poți continua
-      cu a doua secțiune. Procedura se va repeta.
+      Când termini de citit partea, apasă <strong>Finalizează înregistrarea</strong>.
+      Înregistrarea se va opri și va fi încărcată înainte să poți continua cu a doua parte.
+      Procedura se va repeta.
     </p>
 
     <button id="reading-ready" type="button">Sunt gata</button>
@@ -1050,7 +1061,7 @@
       </div>
     </div>
 
-    <p id="reading-recording-indicator" hidden>● Înregistrare în curs</p>
+    <p id="reading-recording-indicator" hidden>Înregistrare în curs</p>
     <button id="reading-finish" type="button" disabled>Finalizează înregistrarea</button>
   </div>
 
@@ -2302,7 +2313,7 @@ async function uploadPartOneBundle() {
     {
       name: "french_part_I_word_reading.wav",
       blob: partOneWavBlob,
-      label: "înregistrarea citirii cuvintelor"
+      label: "înregistrarea"
     },
     {
       name: "french_part_I_metadata.json",
@@ -3056,7 +3067,7 @@ function startCountdown() {
 
     } else {
 
-      mainDisplay.textContent = "Începe";
+      mainDisplay.textContent = "Start";
 
       taskTimer = window.setTimeout(() => {
 
@@ -3558,10 +3569,10 @@ function startReadingCountdown() {
   let countdownValue = 5;
 
   readingCountdown.textContent =
-    "Înregistrarea începe în " + countdownValue + "…";
+    "Așteaptă — înregistrarea începe în " + countdownValue + "…";
 
   statusText.textContent =
-    "Microfonul este pregătit. Înregistrarea va începe automat.";
+    "Microfonul este pregătit. Așteaptă numărătoarea inversă înainte să începi să citești.";
 
   function nextReadingCount() {
 
@@ -3570,14 +3581,14 @@ function startReadingCountdown() {
     if (countdownValue > 0) {
 
       readingCountdown.textContent =
-        "Înregistrarea începe în " + countdownValue + "…";
+        "Așteaptă — înregistrarea începe în " + countdownValue + "…";
 
       readingCountdownTimer =
         window.setTimeout(nextReadingCount, 1000);
 
     } else {
 
-      readingCountdown.textContent = "Înregistrarea a început.";
+      readingCountdown.textContent = "Înregistrarea a început — poți începe să citești."
       readingCountdownTimer = null;
 
       // Începe înregistrarea five seconds after the current section becomes visible.
@@ -3592,7 +3603,7 @@ function startReadingCountdown() {
       readingFinishButton.disabled = false;
 
       statusText.textContent =
-        "Înregistrarea a început. Citește această secțiune, apoi apasă „Finalizează înregistrarea”.";
+        "Înregistrarea a început. Citește această parte, apoi apasă „Finalizează înregistrarea”.";
 
     }
 
