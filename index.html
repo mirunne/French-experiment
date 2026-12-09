@@ -1902,6 +1902,7 @@ async function sendAuthenticatedAppsScriptRequest(action, accessCode, extraData 
   const requestStartedAt = performance.now();
 
   const payload = {
+    experiment: "french",
     action,
     requestId,
     accessCode,
