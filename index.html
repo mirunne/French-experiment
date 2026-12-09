@@ -65,6 +65,16 @@
     font-size: 36px;
     font-weight: bold;
     text-align: center;
+    list-style: none;
+    text-indent: 0;
+  }
+
+  #practice-word::before,
+  #practice-word::after,
+  #main-display::before,
+  #main-display::after {
+    content: none !important;
+    display: none !important;
   }
 
   #practice-progress,
@@ -2379,7 +2389,7 @@ async function uploadPartOneBundle() {
           if (file.name === "french_part_I_word_reading.wav") {
             const percentage = Math.min(100, Math.round(uploaded / total * 100));
             partOneUploadStatus.textContent =
-              "Se încarcă înregistrarea citirii cuvintelor… " + percentage + "%";
+              "Se încarcă înregistrarea… " + percentage + "%";
           }
         }
       );
